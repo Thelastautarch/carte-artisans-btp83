@@ -59,7 +59,7 @@ path.com:hover{fill:light-dark(#e8f5ee,#1d3d5f)}
 .leaflet-tooltip.lbl::before{display:none}
 .nolbl .leaflet-tooltip.lbl{display:none}
 footer{font-size:13px;color:var(--muted);padding:6px 20px}
-@media(max-width:700px){header{padding:8px 14px;gap:6px}header img{height:56px}header .slogan{margin-left:0;font-size:22px}form{padding:12px 14px}form .rad{flex:1 1 140px}#map{min-height:70vh}}
+@media(max-width:700px){header{padding:6px 12px;gap:4px 12px;flex-wrap:nowrap}header img{height:46px}header .slogan{margin-left:0;font-size:18px}form{padding:10px 12px 12px;gap:8px 10px}form .town,form .job{flex-basis:100%}form .rad{flex:1 1 110px}label{font-size:17px}input,select,button{min-height:44px}.combo .arrow{height:44px}.combo ul{max-height:45vh}button{padding:8px 14px}button.lnk{padding:8px 2px;font-size:14px}#status{font-size:14px;line-height:1.35}#map{min-height:72vh}footer{font-size:12px;padding:6px 12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -110,10 +110,10 @@ function apply(fit){
     if(!homeMk){homeMk=L.marker(home.ll,{icon:L.divIcon({html:'<div class="home"></div>',className:'',iconSize:[22,22]}),zIndexOffset:1000,interactive:false}).addTo(map);
       circle=L.circle(home.ll,{radius:r*1000,color:'#0054A4',weight:2,fillColor:'#0054A4',fillOpacity:.07,interactive:false}).addTo(map)}
     homeMk.setLatLng(home.ll);circle.setLatLng(home.ll);circle.setRadius(r*1000);
-    if(fit)map.fitBounds(circle.getBounds(),{padding:[16,16]});
+    if(fit){map.invalidateSize();map.fitBounds(circle.getBounds(),{padding:[12,12]});if(innerWidth<700)map.getContainer().scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
   }else{
     if(homeMk){map.removeLayer(homeMk);map.removeLayer(circle);homeMk=circle=null}
-    if(fit&&varB)map.fitBounds(varB,{padding:[10,10]});
+    if(fit&&varB){map.invalidateSize();map.fitBounds(varB,{padding:[10,10]})}
   }
 }
 // liste des communes avec complétion
