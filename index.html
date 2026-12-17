@@ -79,8 +79,6 @@ footer{font-size:13px;color:var(--muted);padding:6px 20px}
     <div class="combo"><input id="town" type="text" role="combobox" aria-expanded="false" aria-controls="tlist" aria-autocomplete="list" placeholder="Tapez ou choisissez votre commune"><button class="arrow" type="button" id="tbtn" aria-label="Afficher toutes les communes" tabindex="-1">▾</button><ul id="tlist" role="listbox" hidden></ul></div></div>
   <div class="f job"><label for="fam">je cherche</label><select id="fam"><option value="">Tous les métiers</option></select></div>
   <div class="f rad"><label for="rad">dans un rayon de</label><div class="slider"><input id="rad" type="range" min="1" max="50" step="1" value="15" aria-describedby="radv"><output id="radv" for="rad">15 km</output></div></div>
-  <button type="submit">Rechercher</button>
-  <button type="button" class="lnk" id="reset">Tout effacer</button>
   <p id="status" aria-live="polite"></p>
 </form>
 <div id="map" role="region" aria-label="Carte des adhérents dans le Var"></div>
@@ -152,7 +150,6 @@ $('#bar').addEventListener('submit',ev=>{ev.preventDefault();if(ti.value.trim()&
 $('#fam').addEventListener('change',()=>apply(true));
 $('#rad').addEventListener('input',()=>{$('#radv').textContent=$('#rad').value+' km';apply(false)});
 $('#rad').addEventListener('change',()=>apply(true));
-$('#reset').addEventListener('click',()=>{ti.value='';home=null;$('#fam').value='';$('#rad').value='15';$('#radv').textContent='15 km';closeList();apply(true)});
 
 Promise.all([fetch('data/entreprises.json').then(r=>r.json()),fetch('data/communes.json').then(r=>r.json())]).then(([d,g])=>{
   F=d.familles;
